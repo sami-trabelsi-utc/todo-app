@@ -8,6 +8,7 @@ No frameworks, no installation, no build step — just open it and start typing.
 ## Features
 
 - ➕ Add tasks (press **Enter** or click **Add**)
+- 📅 Optional due dates with "Due Today" / "Due Tomorrow" and overdue highlighting
 - ✅ Check tasks off as done
 - 🗑️ Delete a single task
 - 🔎 Filter: **All / Active / Done**
@@ -38,8 +39,12 @@ That's it — it runs in any modern browser (Chrome, Edge, Firefox, Safari).
 - Every change **updates the array → saves it → calls `render()`** to redraw the list.
 - `localStorage.setItem("todo-list-app", ...)` saves the tasks in the browser,
   so they survive a page refresh. There is no server or database.
+- Due dates are stored as `YYYY-MM-DD` and rebuilt as a local date before comparing,
+  so a timezone can't shift the day.
 - `textContent` is used to show task text, which prevents HTML injection.
 - Filtering is just `todos.filter(...)` before rendering.
+
+Planned work lives as tickets in `.scratch/todo-app/issues/`.
 
 ## Publish it on GitHub
 
@@ -105,9 +110,9 @@ GitHub Pages updates automatically within a minute or two.
 ## Ideas to make it your own
 
 - ✏️ Double-click a task to edit its text
-- 📅 Add due dates and sort by date
-- 🏷️ Add categories or priority levels
+- 📅 Change or remove a due date after adding
 - 🔀 Drag tasks to reorder them
+- 🏷️ Add categories or priority levels
 - ☁️ Sync tasks across devices with a backend (Supabase or Firebase)
 
 Happy building! 🚀

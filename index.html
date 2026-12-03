@@ -19,15 +19,21 @@
 
     <!-- ===== Add a task ===== -->
     <form id="todo-form" class="todo-form" autocomplete="off">
-      <label class="sr-only" for="todo-input">New task</label>
-      <input
-        id="todo-input"
-        type="text"
-        placeholder="What needs to be done?"
-        maxlength="120"
-        required
-      />
-      <button type="submit" class="btn btn--add">Add</button>
+      <div class="todo-form__main">
+        <label class="sr-only" for="todo-input">New task</label>
+        <input
+          id="todo-input"
+          type="text"
+          placeholder="What needs to be done?"
+          maxlength="120"
+          required
+        />
+        <button type="submit" class="btn btn--add">Add</button>
+      </div>
+      <div class="todo-form__due">
+        <label for="todo-due">Due date <span>(optional)</span></label>
+        <input id="todo-due" type="date" />
+      </div>
     </form>
 
     <!-- ===== Filters + counter ===== -->

@@ -11,6 +11,7 @@
 // ---------- 1. Find the elements on the page ----------
 const form = document.getElementById("todo-form");
 const input = document.getElementById("todo-input");
+const dueInput = document.getElementById("todo-due");
 const list = document.getElementById("todo-list");
 const counter = document.getElementById("counter");
 const emptyState = document.getElementById("empty-state");
@@ -61,9 +62,9 @@ function createId() {
 }
 
 // ---------- 4. Actions ----------
-function addTodo(text) {
+function addTodo(text, due) {
   // New tasks go at the top of the list.
-  todos.unshift({ id: createId(), text: text, done: false });
+  todos.unshift({ id: createId(), text: text, done: false, due: due || null });
   saveTodos();
   render();
 }
@@ -71,7 +72,7 @@ function addTodo(text) {
 function toggleTodo(id) {
   todos = todos.map(function (todo) {
     if (todo.id === id) {
-      return { id: todo.id, text: todo.text, done: !todo.done };
+      return { id: todo.id, text: todo.text, done: !todo.done, due: todo.due || null };
     }
     return todo;
   });
@@ -141,10 +142,19 @@ function createTodoElement(todo) {
 
   checkLabel.append(checkbox, checkmark);
 
-  // --- Task text ---
+  // --- Task text (plus an optional due date badge) ---
+  const content = document.createElement("div");
+  content.className = "todo-item__content";
+
   const text = document.createElement("span");
   text.className = "todo-item__text";
   text.textContent = todo.text; // textContent is safe: no HTML injection
+  content.append(text);
+
+  if (todo.due) {
+    const badge = createDueBadge(todo);
+    if (badge) content.append(badge);
+  }
 
   // --- Delete button ---
   const deleteButton = document.createElement("button");
@@ -153,8 +163,60 @@ function createTodoElement(todo) {
   deleteButton.textContent = "✕";
   deleteButton.setAttribute("aria-label", "Delete task: " + todo.text);
 
-  item.append(checkLabel, text, deleteButton);
+  item.append(checkLabel, content, deleteButton);
   return item;
+}
+
+function createDueBadge(todo) {
+  const info = describeDueDate(todo.due, todo.done);
+  if (!info.label) return null;
+
+  const badge = document.createElement("span");
+  badge.className = "due-badge";
+  badge.textContent = info.label;
+  if (info.overdue) badge.classList.add("is-overdue");
+
+  return badge;
+}
+
+function describeDueDate(value, done) {
+  const dueDate = parseDate(value);
+  if (!dueDate) return { label: "", overdue: false };
+
+  const today = startOfDay(new Date());
+  const dueDay = startOfDay(dueDate);
+  const dayDiff = Math.round((dueDay - today) / 86400000); // milliseconds per day
+
+  const formatted = dueDay.toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: dueDay.getFullYear() === today.getFullYear() ? undefined : "numeric",
+  });
+
+  if (dayDiff < 0) {
+    if (done) return { label: "Due " + formatted, overdue: false };
+    const past = dayDiff === -1 ? "Yesterday" : formatted;
+    return { label: "Overdue · " + past, overdue: true };
+  }
+
+  if (dayDiff === 0) return { label: "Due Today", overdue: false };
+  if (dayDiff === 1) return { label: "Due Tomorrow", overdue: false };
+  return { label: "Due " + formatted, overdue: false };
+}
+
+function parseDate(value) {
+  if (!value) return null;
+
+  const parts = value.split("-").map(Number);
+  if (parts.length !== 3 || parts.some(isNaN)) return null;
+
+  // Build the date in local time so "2026-12-05" is not shifted by the timezone.
+  const date = new Date(parts[0], parts[1] - 1, parts[2]);
+  return isNaN(date.getTime()) ? null : date;
+}
+
+function startOfDay(date) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
 function updateCounter() {
@@ -187,8 +249,9 @@ form.addEventListener("submit", function (event) {
     return;
   }
 
-  addTodo(text);
+  addTodo(text, dueInput.value || null);
   input.value = "";
+  dueInput.value = "";
   input.focus();
 });
 

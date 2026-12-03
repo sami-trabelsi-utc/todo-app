@@ -18,6 +18,8 @@
 
 /* ---------- 1. Design tokens ---------- */
 :root {
+  color-scheme: light dark;
+
   --bg: #e9eef7;
   --bg-glow-1: #cfd9ff;
   --bg-glow-2: #d8f3ec;
@@ -152,9 +154,14 @@ h1 {
 
 /* ---------- 5. Add-task form ---------- */
 .todo-form {
-  display: flex;
+  display: grid;
   gap: 0.6rem;
   margin-top: 1.75rem;
+}
+
+.todo-form__main {
+  display: flex;
+  gap: 0.6rem;
 }
 
 #todo-input {
@@ -177,6 +184,39 @@ h1 {
 #todo-input:focus {
   outline: none;
   background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+.todo-form__due {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.todo-form__due label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.todo-form__due label span {
+  font-weight: 400;
+}
+
+#todo-due {
+  padding: 0.42rem 0.55rem;
+  font: inherit;
+  font-size: 0.85rem;
+  color: inherit;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#todo-due:focus {
+  outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 4px var(--ring);
 }
@@ -339,13 +379,41 @@ h1 {
   outline-offset: 2px;
 }
 
-.todo-item__text {
+.todo-item__content {
   flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+.todo-item__text {
   min-width: 0;
   font-size: 0.97rem;
   line-height: 1.4;
   overflow-wrap: anywhere;
   transition: color 0.15s ease;
+}
+
+.due-badge {
+  padding: 0.08rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-radius: 999px;
+}
+
+.due-badge.is-overdue {
+  color: var(--danger);
+  background: rgba(220, 38, 38, 0.12);
+}
+
+.todo-item.is-done .due-badge {
+  color: var(--muted);
+  background: var(--surface);
 }
 
 .todo-item.is-done .todo-item__text {
