@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple to-do list app built with plain HTML, CSS and JavaScript." />
+  <title>My To-Do List</title>
+  <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%234f46e5'/><path d='M4 8.5l2.5 2.5L12 5.5' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <!-- ===== Header ===== -->
+    <header class="app__header">
+      <p class="app__date" id="today"></p>
+      <h1>My To-Do List</h1>
+      <p class="app__subtitle">Small steps, every day.</p>
+    </header>
+
+    <!-- ===== Add a task ===== -->
+    <form id="todo-form" class="todo-form" autocomplete="off">
+      <label class="sr-only" for="todo-input">New task</label>
+      <input
+        id="todo-input"
+        type="text"
+        placeholder="What needs to be done?"
+        maxlength="120"
+        required
+      />
+      <button type="submit" class="btn btn--add">Add</button>
+    </form>
+
+    <!-- ===== Filters + counter ===== -->
+    <section class="toolbar">
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button type="button" class="filter is-active" data-filter="all">All</button>
+        <button type="button" class="filter" data-filter="active">Active</button>
+        <button type="button" class="filter" data-filter="done">Done</button>
+      </div>
+      <p class="counter" id="counter" aria-live="polite"></p>
+    </section>
+
+    <!-- ===== The list ===== -->
+    <ul class="todo-list" id="todo-list"></ul>
+
+    <!-- Shown when there is nothing to display -->
+    <div class="empty" id="empty-state" hidden>
+      <span class="empty__emoji" id="empty-emoji" aria-hidden="true">🌱</span>
+      <span id="empty-text">Nothing here yet. Add your first task above!</span>
+    </div>
+
+    <!-- ===== Footer ===== -->
+    <footer class="app__footer">
+      <button type="button" class="btn btn--ghost" id="clear-completed" disabled>
+        Clear completed
+      </button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
