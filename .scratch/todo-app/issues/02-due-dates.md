@@ -6,12 +6,12 @@ Setting a date happens at creation in this ticket; changing or clearing it after
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
-- [ ] The add form offers an optional due date alongside the task text
-- [ ] A task can still be added with no due date
-- [ ] A dated task shows a badge: "Due Today", "Due Tomorrow", or the short date (year included outside the current year)
-- [ ] An incomplete task past its due date shows an overdue badge in the danger color
-- [ ] Completing an overdue task removes the overdue highlight
-- [ ] Due dates survive a page reload
-- [ ] Tasks saved before this change still load and behave normally
+- [x] The add form offers an optional due date alongside the task text
+- [x] A task can still be added with no due date
+- [x] A dated task shows a badge: "Due Today", "Due Tomorrow", or the short date (year included outside the current year)
+- [x] An incomplete task past its due date shows an overdue badge in the danger color
+- [x] Completing an overdue task removes the overdue highlight
+- [x] Due dates survive a page reload
+- [x] Tasks saved before this change still load and behave normally
